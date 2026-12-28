@@ -126,3 +126,47 @@ footer p{margin:0 0 .4rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{body{background:#fff;font-size:10pt}.top,.art,.trio{display:none}.band,.row,.bug{break-inside:avoid}.band>.wrap{min-height:0;display:block}footer{background:none;color:inherit}}
+
+/* scroll cards: only when scroll.js turns motion on */
+.live,.beats{display:none}
+@media screen{
+.motion .live{display:block}
+.motion .band .art{display:none}
+/* one screen for the card, .4 per further step, .25 of rest, and one screen while the next card covers it */
+.motion .scene{position:relative;height:calc(100vh + (var(--steps) - 1)*40vh + 125vh);border-radius:2rem 2rem 0 0}
+.motion .scene+.scene{margin-top:-100vh}
+.motion .scene:last-child{height:calc(100vh + (var(--steps) - 1)*40vh + 25vh)}
+.motion .scene>.wrap{position:sticky;top:0;height:100vh;height:100svh;min-height:0;grid-template-rows:100%;transform:scale(calc(1 - .08*var(--back,0)));opacity:calc(1 - .75*var(--back,0))}
+.motion .say{padding-block:0}
+.motion .scene .line{font-weight:400}
+.motion .beats{display:grid;align-items:center;margin:1.75rem 0;padding:0;list-style:none}
+.motion .beats li{grid-area:1/1;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.3;font-weight:700;text-wrap:balance;opacity:0;transform:translateY(1.5rem);transition:opacity .3s,transform .45s}
+:lang(zh-Hant) .beats li{word-break:keep-all;overflow-wrap:anywhere}
+.motion .beats li.past{transform:translateY(-1.5rem)}
+.motion .beats li.on{opacity:1;transform:none;transition-delay:.12s}
+.live{position:relative;height:100%}
+.device{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.device.phone{width:min(40vh,84%)}
+.device.screen{width:104%;left:52%}
+.live [data-from]{opacity:0;transition:opacity .45s}
+.live [data-from].on{opacity:1}
+.glass{position:relative;overflow:hidden;aspect-ratio:640/1268;border-radius:1.55rem}
+.screen .glass{aspect-ratio:2;border-radius:.4rem}
+.glass img{position:absolute;inset:0;height:100%;border-radius:0}
+}
+@media screen and (max-width:52rem){
+.motion .scene{border-radius:1.4rem 1.4rem 0 0}
+.motion .scene>.wrap{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:1.75rem}
+.motion .say{flex:none}
+.motion .band h3{margin-bottom:.4rem}
+.motion .scene .line{font-size:1.1rem;margin-bottom:.4rem}
+.motion .beats{margin:.6rem 0}
+.motion .beats li{font-size:1.3rem}
+.motion .pts{font-size:.95rem;line-height:1.5;margin-bottom:.4rem}
+.motion .go{margin-bottom:0}
+.live{flex:1;min-height:0;height:auto;container-type:size}
+/* the whole phone always fits in the space left under the words */
+.device.phone{width:min(47cqh,72%)}
+.device.screen{width:100%;left:50%}
+.glass{border-radius:1.15rem}
+}

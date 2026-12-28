@@ -109,6 +109,23 @@ SKILLS = [
   ('PyTorch, OpenCV, scikit-learn, NumPy, object detection, segmentation, anomaly detection, OCR', 'PyTorch、OpenCV、scikit-learn、NumPy、物件偵測、影像分割、異常檢測、OCR')]),
  (('Languages', '語言'), [('Chinese (native), English (conversational)', '中文（母語）、英文（可對話）')])]
 
+# Steps of each scroll card on the home page: (image, caption, marked area in % or None)
+BEATS = {
+ 'babycalendar': CASE['babycalendar']['gallery'],
+ 'weather': [
+  ('weather-rain', ('The background follows the weather', '背景隨天氣變化'), None),
+  ('weather-tainan', ('Hour by hour, then ten days', '先看逐時，再看十日'), (3, 28, 94, 20))],
+ 'tripshare': [
+  ('trip-overview', ('The whole trip in one place', '整趟旅程放在一起'), None),
+  ('trip-overview', ('Bring in a plan from a spreadsheet', '從試算表匯入現有的行程'), (3, 75, 94, 13.6)),
+  ('trip-expenses', ('Total and share per person', '總花費與每人分攤'), (3, 6.4, 94, 14.6))],
+ 'serve': [
+  ('serve-games', ('Android app: a full game has a waitlist', 'Android App：額滿的場次可以候補'), (4, 67.2, 92, 5)),
+  ('serve-signup', ('Android app: agree to the rules, see the total', 'Android App：先同意須知、看到總金額'), (4, 83.5, 92, 15.5)),
+  ('serve-calendar', ('Web platform: the month at a venue', '網頁平台：場館的月曆'), None),
+  ('serve-templates', ('Web platform: templates for weekdays', '網頁平台：平日時段模板'), None)],
+}
+
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312303f'/%3E%3Cpath d='M7 13V7h6M19 7h6v6M25 19v6h-6M13 25H7v-6' fill='none' stroke='%23e39a00' stroke-width='3'/%3E%3C/svg%3E"
 
 
@@ -142,6 +159,29 @@ def render(z, slug=None):
     split = f'<figure class="split"><p>100 = 34 + 33 + 33</p><figcaption>{t(("100 TWD shared by three people", "三個人分 100 元"))}</figcaption></figure>'
     bug = f'<div class="bug">{code}<div><h3>{t(BUG[0])}</h3><p>{t(BUG[1])}</p><p class="fixed">{t(BUG[2])}</p></div></div>'
 
+    def scene(slug):
+        """Devices and captions for one scroll card. data-from and data-to are the steps a part shows in."""
+        beats, devices = BEATS[slug], []    # a device is [is it a web page, its (step, image, mark) list]
+        for i, (name, _, mark) in enumerate(beats):
+            if not devices or devices[-1][0] != (name in WIDE):
+                devices.append([name in WIDE, []])
+            devices[-1][1].append((i, name, mark))
+        live = ''
+        for wide, steps in devices:
+            first, last = steps[0][0], steps[-1][0]
+            inner, seen = '', set()
+            for i, name, mark in steps:
+                w, h = size(name)
+                if name not in seen:        # an image stays under the ones that follow it
+                    seen.add(name)
+                    inner += f'<img src="{up}img/{name}.jpg" width="{w}" height="{h}" alt="{t(ALT[name])}" data-from="{i}" data-to="{last}">'
+            for i, name, mark in steps:
+                if mark:
+                    inner += '<i class="mark" data-from="%d" data-to="%d" style="left:%s%%;top:%s%%;width:%s%%;height:%s%%"></i>' % ((i, i) + mark)
+            live += f'<div class="device {"screen" if wide else "phone"}" data-from="{first}" data-to="{last}"><div class="glass">{inner}</div></div>'
+        caps = '<ol class="beats">' + ''.join(f'<li data-from="{i}" data-to="{i}">{t(b[1])}</li>' for i, b in enumerate(beats)) + '</ol>'
+        return len(beats), f'<div class="live">{live}</div>', caps
+
     if slug:
         i = [w[0] for w in WORK].index(slug)
         w, c, nxt = WORK[i], CASE[slug], WORK[(i + 1) % len(WORK)]
@@ -170,8 +210,9 @@ def render(z, slug=None):
         bands = ''
         for s, cl, name, when, line, pts, imgs in WORK:
             art = f'<div class="art{" duo" if imgs[0] in WIDE else ""}">' + ''.join(phone(n) for n in imgs) + '</div>'
-            bands += (f'<article class="band {cl}"><div class="wrap"><div class="say"><h3>{t(name)}</h3><p class="line">{t(line)}</p><p>{t(pts)}</p>'
-                      f'<p class="go"><a href="{s}/index.html">{more}<span class="sr">{t((": ", "："))}{t(name)}</span></a></p></div>{art}</div></article>\n')
+            steps, live, caps = scene(s)
+            bands += (f'<article class="band scene {cl}" style="--steps:{steps}"><div class="wrap"><div class="say"><h3>{t(name)}</h3><p class="line">{t(line)}</p>{caps}<p class="pts">{t(pts)}</p>'
+                      f'<p class="go"><a href="{s}/index.html">{more}<span class="sr">{t((": ", "："))}{t(name)}</span></a></p></div>{art}{live}</div></article>\n')
         skills = ''.join(f'<article class="row"><h3>{t(a)}</h3><div>' + ''.join(f'<p>{t(x)}</p>' for x in xs) + '</div></article>\n' for a, xs in SKILLS)
         main = f'''<header class="hero"><div class="wrap"><div><h1>{t(('Apps I built with Claude Code', '<span>我用 Claude Code</span> <span>做出來的 App</span>'))}</h1>
 <p class="lead">{t(('I’m Charlie, a software engineer in Taiwan. I direct Claude through specs, tests and reviews to ship software.', '我是 Charlie，在臺灣的軟體工程師。我用規格、測試與審查帶著 Claude 交付軟體。'))}</p>
@@ -193,7 +234,7 @@ def render(z, slug=None):
 <link rel="alternate" hreflang="en" href="{SITE}{sub}">
 <link rel="alternate" hreflang="zh-Hant" href="{SITE}zh/{sub}">
 <link rel="icon" href="{ICON}">
-<link rel="stylesheet" href="{up}style.css">
+<link rel="stylesheet" href="{up}style.css">{'' if slug else f'<script src="{up}scroll.js" defer></script>'}
 </head>
 <body>
 <nav class="wrap top" aria-label="{t(('Main', '主選單'))}"><a class="me" href="{home or 'index.html'}">Charlie</a><a href="{home}#work">{t(('Work', '作品'))}</a><a href="{home}#skills">{t(('Skills', '技能'))}</a><a href="#contact">{t(('Contact', '聯絡'))}</a><a href="{other}" lang="{t(('zh-Hant', 'en'))}">{t(('中文', 'English'))}</a></nav>
