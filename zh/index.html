@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Charlie｜用 Claude Code 開發的作品</title>
+<meta name="description" content="Charlie 的作品集：以 Claude Code 開發並把關的 App。">
+<link rel="alternate" hreflang="en" href="https://charlie5041.github.io/">
+<link rel="alternate" hreflang="zh-Hant" href="https://charlie5041.github.io/zh/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312303f'/%3E%3Cpath d='M7 13V7h6M19 7h6v6M25 19v6h-6M13 25H7v-6' fill='none' stroke='%23e39a00' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="wrap top" aria-label="主選單"><a class="me" href="index.html">Charlie</a><a href="#work">作品</a><a href="#skills">技能</a><a href="#contact">聯絡</a><a href="../index.html" lang="en">English</a></nav>
+<main>
+<header class="hero"><div class="wrap"><div><h1><span>我用 Claude Code</span> <span>做出來的 App</span></h1>
+<p class="lead">我是 Charlie，在臺灣的軟體工程師。我用規格、測試與審查帶著 Claude 交付軟體。</p>
+<p>可遠端工作，時區 UTC+8。</p>
+<p class="cue">手機上框起來的按鈕：說「七點餵奶120，有尿布」，抱寶就會拆成一筆筆紀錄。</p></div>
+<div class="trio"><div class="phone"><img src="../img/trip-overview.jpg" width="640" height="1268" alt="旅程總覽與插畫封面"></div><div class="phone"><img src="../img/baby-home.jpg" width="640" height="1268" alt="抱寶首頁，顯示距離上次餵奶的時間與今天的時間軸"><i class="mark" style="left:3%;top:90.6%;width:76%;height:8.4%"></i></div><div class="phone"><img src="../img/weather-rain.jpg" width="640" height="1268" alt="福岡下雨天的十日預報"></div></div></div></header>
+<section id="work" aria-labelledby="w"><h2 id="w" class="wrap">作品</h2>
+<article class="band baby"><div class="wrap"><div class="say"><h3>抱寶</h3><p class="line">照顧寶寶的每個人，共用同一本紀錄。</p><p>已合併 148 個 PR，自動化測試超過 1,000 項，並由 Claude 審查 PR。</p><p class="go"><a href="babycalendar/index.html">看看怎麼做的<span class="sr">：抱寶</span></a></p></div><div class="art"><div class="phone"><img src="../img/baby-growth.jpg" width="640" height="1268" alt="體重與 WHO 成長曲線對照" loading="lazy"></div><div class="phone"><img src="../img/baby-add.jpg" width="640" height="1268" alt="快速新增一筆 150 cc 的餵奶紀錄" loading="lazy"></div></div></div></article>
+<article class="band weather"><div class="wrap"><div class="say"><h3>一路晴</h3><p class="line">路線上每一段的天氣，照你抵達的時間來算。</p><p>以語音提醒降雨與測速照相，記錄騎乘足跡，並支援 Android Auto。約 250 項測試。</p><p class="go"><a href="weather/index.html">看看怎麼做的<span class="sr">：一路晴</span></a></p></div><div class="art"><div class="phone"><img src="../img/weather-rain.jpg" width="640" height="1268" alt="福岡下雨天的十日預報" loading="lazy"></div><div class="phone"><img src="../img/weather-tainan.jpg" width="640" height="1268" alt="臺南陰天的十日預報" loading="lazy"></div></div></div></article>
+<article class="band trip"><div class="wrap"><div class="say"><h3>同遊 TripShare</h3><p class="line">一起排行程、一起記帳，連一塊錢都算得清楚。</p><p>Android 與網頁共用一套程式碼，支援多幣別分帳。測試超過 80 項。</p><p class="go"><a href="tripshare/index.html">看看怎麼做的<span class="sr">：同遊 TripShare</span></a></p></div><div class="art"><div class="phone"><img src="../img/trip-overview.jpg" width="640" height="1268" alt="旅程總覽與插畫封面" loading="lazy"></div><div class="phone"><img src="../img/trip-expenses.jpg" width="640" height="1268" alt="依日期整理的共同花費" loading="lazy"></div></div></div></article>
+<article class="band serve"><div class="wrap"><div class="say"><h3>發球 Serve</h3><p class="line">和團隊一起開發的排球場地預約服務。</p><p>我是團隊開發者之一，參與 Android App 與網頁平台。</p><p class="go"><a href="serve/index.html">看看怎麼做的<span class="sr">：發球 Serve</span></a></p></div><div class="art duo"><div class="screen"><img src="../img/serve-calendar.jpg" width="1200" height="600" alt="館主使用的場館月曆" loading="lazy"></div><div class="phone"><img src="../img/serve-games.jpg" width="640" height="1268" alt="可報名的排球臨打場次，列出費用、網高與程度" loading="lazy"></div></div></div></article>
+</section>
+<section class="wrap sec" id="how"><h2>我如何與 Claude 合作</h2><ol class="steps"><li><b>規格與計畫</b>動手寫程式前，先把行為寫清楚。</li><li><b>Claude 實作</b>Claude Code 在獨立分支上寫程式與測試。</li><li><b>自動檢查</b>CI 執行測試，Claude Code GitHub Action 審查 PR。</li><li><b>由我決定</b>每一項審查意見都要修正，或說明為什麼不成立，然後由我合併。</li></ol><div class="bug"><pre class="code" aria-label="簡化後的程式碼，已標出有問題的那一行">onRecord(
+  <span class="hit">milkMl: ml.toDouble()</span>
+)</pre><div><h3>Claude 在審查時抓到的錯誤</h3><p>在抱寶中，編輯一筆沒有奶量的親餵紀錄，會悄悄存進一個不存在的數字。我為 PR 設定的自動審查，在合併前就指出這個問題。</p><p class="fixed">修正並補上測試後才合併。</p></div></div></section>
+<section class="wrap sec" id="skills"><h2>技能</h2><article class="row"><h3>開發</h3><div><p>Claude Code、Claude Code GitHub Actions、自訂 skill、規格驅動開發</p><p>Python, C++, Kotlin, Dart, Flutter, Jetpack Compose, Firebase, Django</p><p>PyTorch、OpenCV、scikit-learn、NumPy、物件偵測、影像分割、異常檢測、OCR</p></div></article>
+<article class="row"><h3>語言</h3><div><p>中文（母語）、英文（可對話）</p></div></article>
+</section>
+</main>
+<footer id="contact"><div class="wrap"><h2>聯絡</h2><p><a href="https://github.com/charlie5041">github.com/charlie5041</a></p></div></footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serve, built with Claude Code</title>
+<meta name="description" content="Volleyball venue booking, built with a team.">
+<link rel="alternate" hreflang="en" href="https://charlie5041.github.io/serve/">
+<link rel="alternate" hreflang="zh-Hant" href="https://charlie5041.github.io/zh/serve/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312303f'/%3E%3Cpath d='M7 13V7h6M19 7h6v6M25 19v6h-6M13 25H7v-6' fill='none' stroke='%23e39a00' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="wrap top" aria-label="Main"><a class="me" href="../index.html">Charlie</a><a href="../index.html#work">Work</a><a href="../index.html#skills">Skills</a><a href="#contact">Contact</a><a href="../zh/serve/index.html" lang="zh-Hant">中文</a></nav>
+<main>
+<header class="case-top serve"><div class="wrap"><h1>Serve</h1><p class="lead">Volleyball venue booking, built with a team.</p>
+<dl class="facts"><div><dt>Role</dt><dd>Team side project, one of several developers</dd></div><div><dt>Dates</dt><dd>Oct 2025 – present</dd></div><div><dt>Built with</dt><dd>Kotlin, Jetpack Compose, Django, React</dd></div><div><dt>Code</dt><dd>Private repository</dd></div></dl></div><div class="gallery wrap"><figure><div class="phone"><img src="../img/serve-games.jpg" width="640" height="1268" alt="Volleyball games open for sign-up, with fee, net height and level"><i class="mark" style="left:4%;top:67.2%;width:92%;height:5%"></i></div><figcaption>A full game with a waitlist, in the Android app</figcaption></figure><figure><div class="phone"><img src="../img/serve-signup.jpg" width="640" height="1268" alt="Sign-up screen with the rules, a consent box and the total"></div><figcaption>Agree to the rules and see the total before signing up</figcaption></figure><figure class=wide><div class="screen"><img src="../img/serve-calendar.jpg" width="1200" height="600" alt="Venue calendar for owners, by month"></div><figcaption>Web platform: the month at a venue</figcaption></figure><figure class=wide><div class="screen"><img src="../img/serve-templates.jpg" width="1200" height="600" alt="Weekday schedule templates for a venue"></div><figcaption>Web platform: schedule templates for weekdays</figcaption></figure></div><p class="wrap note">Screens show the team’s product, not my work alone. Addresses and settings are hidden.</p></header>
+<section class="wrap part"><h2>The product</h2><div><p>Players find a court and book a place in a game. Venue owners and their staff manage schedules and bookings from a web platform.</p></div></section>
+<section class="wrap part"><h2>My part</h2><div><dl class="parts"><div><dt>Android app</dt><dd>Booking, ECPay payments, push notifications, and text in English and Chinese</dd></div><div><dt>Web platform</dt><dd>Coaching courses, and access control for owners and staff</dd></div><div><dt>Checks</dt><dd>The first CI for the web platform, set up with Claude Code</dd></div><div><dt>Claude skill</dt><dd>Claude looks for an existing React component before writing a new one</dd></div></dl></div></section>
+<section class="wrap part"><h2>One decision: make Claude look first</h2><div><p>An AI assistant can easily write another version of a component the team already has. I created a Claude skill that makes it search the existing React components first, then reuse or extend a close match.</p></div></section>
+<section class="wrap part"><h2>How Claude was used</h2><div><p>I used Claude Code to add coaching courses and to set up the first CI. The checks cover the backend tests, database migrations on an empty database, and the builds of both front ends. A pull request runs only the checks for the parts it touches.</p></div></section>
+<nav class="next baby" aria-label="Next project"><a class="wrap" href="../babycalendar/index.html"><span>Next project</span><b>BabyCalendar</b></a></nav>
+</main>
+<footer id="contact"><div class="wrap"><h2>Contact</h2><p><a href="https://github.com/charlie5041">github.com/charlie5041</a></p></div></footer>
+</body>
+</html>

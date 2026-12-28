@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同遊 TripShare, built with Claude Code</title>
+<meta name="description" content="Plan a trip together, and settle up to the last dollar.">
+<link rel="alternate" hreflang="en" href="https://charlie5041.github.io/tripshare/">
+<link rel="alternate" hreflang="zh-Hant" href="https://charlie5041.github.io/zh/tripshare/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312303f'/%3E%3Cpath d='M7 13V7h6M19 7h6v6M25 19v6h-6M13 25H7v-6' fill='none' stroke='%23e39a00' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="wrap top" aria-label="Main"><a class="me" href="../index.html">Charlie</a><a href="../index.html#work">Work</a><a href="../index.html#skills">Skills</a><a href="#contact">Contact</a><a href="../zh/tripshare/index.html" lang="zh-Hant">中文</a></nav>
+<main>
+<header class="case-top trip"><div class="wrap"><h1>同遊 TripShare</h1><p class="lead">Plan a trip together, and settle up to the last dollar.</p>
+<dl class="facts"><div><dt>Role</dt><dd>Personal project, built with Claude Code</dd></div><div><dt>Dates</dt><dd>Nov 2026 – present</dd></div><div><dt>Built with</dt><dd>Kotlin Compose Multiplatform, Firebase</dd></div><div><dt>Code</dt><dd><a href="https://github.com/charlie5041/sharetrip">View on GitHub</a></dd></div></dl></div><div class="gallery wrap"><figure><div class="phone"><img src="../img/trip-overview.jpg" width="640" height="1268" alt="Trip overview with an illustrated cover"></div><figcaption>Flights, stays and lists in one place</figcaption></figure><figure><div class="phone"><img src="../img/trip-expenses.jpg" width="640" height="1268" alt="Shared expenses grouped by day"><i class="mark" style="left:3%;top:6.4%;width:94%;height:14.6%"></i></div><figcaption>Total and share per person</figcaption></figure></div></header>
+<section class="wrap part"><h2>The problem</h2><div><p>On a group trip the plan, the bookings and the money tend to sit in different places, and the currencies change along the way.</p></div></section>
+<section class="wrap part"><h2>What it does</h2><div><p>Friends join with an invite code and pick their name from the list. Everyone shares the itinerary, flights, stays, checklists and expenses, and the app suggests who should pay whom at the end.</p><p>Android and the web run from one Kotlin codebase. iPhone users add the web version to their home screen.</p></div></section>
+<section class="wrap part"><h2>One decision: money is never a decimal</h2><div><p>Decimals drift when added up. Every amount is stored as a whole number of the currency’s smallest unit, and the exchange rate is fixed when the expense is recorded.</p><p>When a split does not divide evenly, the leftover units go to the people who were rounded down the most.</p><figure class="split"><p>100 = 34 + 33 + 33</p><figcaption>100 TWD shared by three people</figcaption></figure></div></section>
+<section class="wrap part"><h2>How Claude was used</h2><div><p>A written spec sets the scope and the data model, and lists what is left out. Claude Code built the app from it, with over 80 tests that use made-up data only.</p></div></section>
+<nav class="next serve" aria-label="Next project"><a class="wrap" href="../serve/index.html"><span>Next project</span><b>Serve</b></a></nav>
+</main>
+<footer id="contact"><div class="wrap"><h2>Contact</h2><p><a href="https://github.com/charlie5041">github.com/charlie5041</a></p></div></footer>
+</body>
+</html>

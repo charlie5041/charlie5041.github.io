@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BabyCalendar, built with Claude Code</title>
+<meta name="description" content="One record book for everyone who looks after the baby.">
+<link rel="alternate" hreflang="en" href="https://charlie5041.github.io/babycalendar/">
+<link rel="alternate" hreflang="zh-Hant" href="https://charlie5041.github.io/zh/babycalendar/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312303f'/%3E%3Cpath d='M7 13V7h6M19 7h6v6M25 19v6h-6M13 25H7v-6' fill='none' stroke='%23e39a00' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="wrap top" aria-label="Main"><a class="me" href="../index.html">Charlie</a><a href="../index.html#work">Work</a><a href="../index.html#skills">Skills</a><a href="#contact">Contact</a><a href="../zh/babycalendar/index.html" lang="zh-Hant">中文</a></nav>
+<main>
+<header class="case-top baby"><div class="wrap"><h1>BabyCalendar</h1><p class="lead">One record book for everyone who looks after the baby.</p>
+<dl class="facts"><div><dt>Role</dt><dd>Personal project, built with Claude Code</dd></div><div><dt>Dates</dt><dd>Jul 2026 – present</dd></div><div><dt>Built with</dt><dd>Flutter, Kotlin Multiplatform, Firebase, GitHub Actions</dd></div><div><dt>Code</dt><dd>Private repository</dd></div></dl></div><div class="gallery wrap"><figure><div class="phone"><img src="../img/baby-home.jpg" width="640" height="1268" alt="BabyCalendar home screen with time since the last feed and today’s timeline"><i class="mark" style="left:3%;top:90.6%;width:76%;height:8.4%"></i></div><figcaption>Speak one sentence, get one entry per event</figcaption></figure><figure><div class="phone"><img src="../img/baby-growth.jpg" width="640" height="1268" alt="Weight plotted against the WHO growth bands"><i class="mark" style="left:6%;top:53%;width:88%;height:31%"></i></div><figcaption>Growth against the WHO bands</figcaption></figure><figure><div class="phone"><img src="../img/baby-vaccine.jpg" width="640" height="1268" alt="Vaccine schedule with due and overdue doses"><i class="mark" style="left:4%;top:14%;width:92%;height:9%"></i></div><figcaption>Doses dated from the birth date</figcaption></figure></div><p class="wrap note">Screens use the app’s built-in sample data.</p></header>
+<section class="wrap part"><h2>The problem</h2><div><p>Several people look after one baby, each with their own phone. Records kept on one phone never reached the others, so nobody had the whole day in view.</p></div></section>
+<section class="wrap part"><h2>What it does</h2><div><p>A record logged on one phone appears on the others within seconds, and logging still works offline. Mandarin voice input handles feeds, naps and nappies when hands are full. Home screen widgets log a feed without opening the app.</p><p>It also covers growth curves, Taiwan’s vaccine schedule, a family diary and Excel export.</p></div></section>
+<section class="wrap part"><h2>One decision: no sync engine of my own</h2><div><p>The spec compares three options: Firestore, a self-hosted server, and syncing files through cloud storage. Writing sync by hand means handling retries, duplicates and conflicts, and the bugs there look like records quietly disappearing.</p><p>Firestore became the single source of data. The first version had no server code, so security rules decide who may join a family, and those rules have their own tests.</p></div></section>
+<section class="wrap part"><h2>How Claude was used</h2><div><p>The repository keeps 37 written specs and plans. Claude Code works from them, CI runs the tests, and a Claude Code GitHub Action has run 133 pull request reviews since November 2026.</p><div class="bug"><pre class="code" aria-label="Simplified code with the faulty line marked">onRecord(
+  <span class="hit">milkMl: ml.toDouble()</span>
+)</pre><div><h3>A bug Claude caught in review</h3><p>In BabyCalendar, editing a nursing record that had no milk amount would have silently saved an invented one. The review I set up on pull requests flagged it before merge.</p><p class="fixed">Fixed, covered by a new test, then merged.</p></div></div></div></section>
+<nav class="next weather" aria-label="Next project"><a class="wrap" href="../weather/index.html"><span>Next project</span><b>一路晴, a weather app for the road</b></a></nav>
+</main>
+<footer id="contact"><div class="wrap"><h2>Contact</h2><p><a href="https://github.com/charlie5041">github.com/charlie5041</a></p></div></footer>
+</body>
+</html>

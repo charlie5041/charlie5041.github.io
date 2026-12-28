@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>抱寶｜用 Claude Code 開發</title>
+<meta name="description" content="照顧寶寶的每個人，共用同一本紀錄。">
+<link rel="alternate" hreflang="en" href="https://charlie5041.github.io/babycalendar/">
+<link rel="alternate" hreflang="zh-Hant" href="https://charlie5041.github.io/zh/babycalendar/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312303f'/%3E%3Cpath d='M7 13V7h6M19 7h6v6M25 19v6h-6M13 25H7v-6' fill='none' stroke='%23e39a00' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<nav class="wrap top" aria-label="主選單"><a class="me" href="../index.html">Charlie</a><a href="../index.html#work">作品</a><a href="../index.html#skills">技能</a><a href="#contact">聯絡</a><a href="../../babycalendar/index.html" lang="en">English</a></nav>
+<main>
+<header class="case-top baby"><div class="wrap"><h1>抱寶</h1><p class="lead">照顧寶寶的每個人，共用同一本紀錄。</p>
+<dl class="facts"><div><dt>角色</dt><dd>個人專案，以 Claude Code 開發</dd></div><div><dt>時間</dt><dd>2026/07 – 至今</dd></div><div><dt>技術</dt><dd>Flutter, Kotlin Multiplatform, Firebase, GitHub Actions</dd></div><div><dt>程式碼</dt><dd>私有程式庫</dd></div></dl></div><div class="gallery wrap"><figure><div class="phone"><img src="../../img/baby-home.jpg" width="640" height="1268" alt="抱寶首頁，顯示距離上次餵奶的時間與今天的時間軸"><i class="mark" style="left:3%;top:90.6%;width:76%;height:8.4%"></i></div><figcaption>說一句話，拆成一筆筆紀錄</figcaption></figure><figure><div class="phone"><img src="../../img/baby-growth.jpg" width="640" height="1268" alt="體重與 WHO 成長曲線對照"><i class="mark" style="left:6%;top:53%;width:88%;height:31%"></i></div><figcaption>對照 WHO 百分位的成長曲線</figcaption></figure><figure><div class="phone"><img src="../../img/baby-vaccine.jpg" width="640" height="1268" alt="疫苗時程，列出可以打與逾期的劑次"><i class="mark" style="left:4%;top:14%;width:92%;height:9%"></i></div><figcaption>依出生日期排出的疫苗時程</figcaption></figure></div><p class="wrap note">畫面使用 App 內建的示範資料。</p></header>
+<section class="wrap part"><h2>要解決的問題</h2><div><p>照顧寶寶的人不只一個，每個人各拿一支手機。紀錄只留在自己的手機裡，沒有人看得到完整的一天。</p></div></section>
+<section class="wrap part"><h2>它做什麼</h2><div><p>一支手機記下的紀錄，幾秒內就會出現在其他手機上，沒有網路時也能記。騰不出手時，用中文說一句就能記下餵奶、睡眠與尿布。桌面小工具不用打開 App 也能記一筆。</p><p>另外還有成長曲線、臺灣的疫苗時程、家庭日記與 Excel 匯出。</p></div></section>
+<section class="wrap part"><h2>一個決定：不自己寫同步</h2><div><p>規格裡比較了三種做法：Firestore、自架伺服器，以及用雲端硬碟同步檔案。自己寫同步，就得處理重試、重複與衝突，而這類錯誤的表現往往是紀錄默默不見。</p><p>最後以 Firestore 作為唯一的資料來源。第一版沒有伺服器程式，所以由安全規則決定誰能加入家庭，這些規則也有自己的測試。</p></div></section>
+<section class="wrap part"><h2>如何使用 Claude</h2><div><p>程式庫裡保存了 37 份規格與計畫，Claude Code 依照它們實作，CI 執行測試。2026 年 11 月起，Claude Code GitHub Action 已執行 133 次 PR 審查。</p><div class="bug"><pre class="code" aria-label="簡化後的程式碼，已標出有問題的那一行">onRecord(
+  <span class="hit">milkMl: ml.toDouble()</span>
+)</pre><div><h3>Claude 在審查時抓到的錯誤</h3><p>在抱寶中，編輯一筆沒有奶量的親餵紀錄，會悄悄存進一個不存在的數字。我為 PR 設定的自動審查，在合併前就指出這個問題。</p><p class="fixed">修正並補上測試後才合併。</p></div></div></div></section>
+<nav class="next weather" aria-label="下一個作品"><a class="wrap" href="../weather/index.html"><span>下一個作品</span><b>一路晴</b></a></nav>
+</main>
+<footer id="contact"><div class="wrap"><h2>聯絡</h2><p><a href="https://github.com/charlie5041">github.com/charlie5041</a></p></div></footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一路晴｜用 Claude Code 開發</title>
+<meta name="description" content="路線上每一段的天氣，照你抵達的時間來算。">
+<link rel="alternate" hreflang="en" href="https://charlie5041.github.io/weather/">
+<link rel="alternate" hreflang="zh-Hant" href="https://charlie5041.github.io/zh/weather/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312303f'/%3E%3Cpath d='M7 13V7h6M19 7h6v6M25 19v6h-6M13 25H7v-6' fill='none' stroke='%23e39a00' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<nav class="wrap top" aria-label="主選單"><a class="me" href="../index.html">Charlie</a><a href="../index.html#work">作品</a><a href="../index.html#skills">技能</a><a href="#contact">聯絡</a><a href="../../weather/index.html" lang="en">English</a></nav>
+<main>
+<header class="case-top weather"><div class="wrap"><h1>一路晴</h1><p class="lead">路線上每一段的天氣，照你抵達的時間來算。</p>
+<dl class="facts"><div><dt>角色</dt><dd>個人專案，以 Claude Code 開發</dd></div><div><dt>時間</dt><dd>2026/10 – 至今</dd></div><div><dt>技術</dt><dd>Kotlin, Jetpack Compose, Firebase, Android Auto</dd></div><div><dt>程式碼</dt><dd><a href="https://github.com/charlie5041/weather_android">在 GitHub 查看</a></dd></div></dl></div><div class="gallery wrap"><figure><div class="phone"><img src="../../img/weather-rain.jpg" width="640" height="1268" alt="福岡下雨天的十日預報"></div><figcaption>背景隨天氣變化</figcaption></figure><figure><div class="phone"><img src="../../img/weather-tainan.jpg" width="640" height="1268" alt="臺南陰天的十日預報"><i class="mark" style="left:3%;top:28%;width:94%;height:20%"></i></div><figcaption>先看逐時，再看十日</figcaption></figure><figure><div class="phone"><img src="../../img/weather-rides.jpg" width="540" height="635" alt="騎乘統計與輪胎保養"></div><figcaption>騎乘統計與輪胎保養</figcaption></figure></div></header>
+<section class="wrap part"><h2>要解決的問題</h2><div><p>對騎機車的人來說，只看一個城市的預報幫助不大。重要的是四十分鐘後，你騎到的地方會不會下雨。</p></div></section>
+<section class="wrap part"><h2>它做什麼</h2><div><p>App 沿路線取點，依預計經過的時間查每一點的天氣，並比較不同出發時間，標出明顯比較不會淋雨的那一個。一小時內出發時，改用中央氣象署的雷達降雨預報判斷。</p><p>騎乘中會用語音提醒前方降雨與測速照相。足跡只存在手機裡，分享時會藏起住家附近的路線。</p></div></section>
+<section class="wrap part"><h2>一個決定：什麼時候不要提醒</h2><div><p>如果連對向車道的測速照相都提醒，使用者很快就會忽略提醒。照相要離路線 60 公尺內，而且拍攝方向與行進方向相差不到 75 度，才會提醒。</p><p>高架道路常常就在平面道路正上方，所以 App 也會比對路名來分辨上下層。資料看不清楚時，就保留提醒。</p></div></section>
+<section class="wrap part"><h2>如何使用 Claude</h2><div><p>這個 App 以 Claude Code 開發。約 250 項測試涵蓋路線、測速照相與降雨邏輯，畫面截圖測試則用假資料產生畫面。開發分支的 CI 也會把縮小的截圖印在紀錄裡，不必下載檔案就能檢查排版。</p></div></section>
+<nav class="next trip" aria-label="下一個作品"><a class="wrap" href="../tripshare/index.html"><span>下一個作品</span><b>同遊 TripShare</b></a></nav>
+</main>
+<footer id="contact"><div class="wrap"><h2>聯絡</h2><p><a href="https://github.com/charlie5041">github.com/charlie5041</a></p></div></footer>
+</body>
+</html>

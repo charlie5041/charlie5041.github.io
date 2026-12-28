@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>發球 Serve｜用 Claude Code 開發</title>
+<meta name="description" content="和團隊一起開發的排球場地預約服務。">
+<link rel="alternate" hreflang="en" href="https://charlie5041.github.io/serve/">
+<link rel="alternate" hreflang="zh-Hant" href="https://charlie5041.github.io/zh/serve/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312303f'/%3E%3Cpath d='M7 13V7h6M19 7h6v6M25 19v6h-6M13 25H7v-6' fill='none' stroke='%23e39a00' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<nav class="wrap top" aria-label="主選單"><a class="me" href="../index.html">Charlie</a><a href="../index.html#work">作品</a><a href="../index.html#skills">技能</a><a href="#contact">聯絡</a><a href="../../serve/index.html" lang="en">English</a></nav>
+<main>
+<header class="case-top serve"><div class="wrap"><h1>發球 Serve</h1><p class="lead">和團隊一起開發的排球場地預約服務。</p>
+<dl class="facts"><div><dt>角色</dt><dd>團隊副業專案，開發者之一</dd></div><div><dt>時間</dt><dd>2025/10 – 至今</dd></div><div><dt>技術</dt><dd>Kotlin, Jetpack Compose, Django, React</dd></div><div><dt>程式碼</dt><dd>私有程式庫</dd></div></dl></div><div class="gallery wrap"><figure><div class="phone"><img src="../../img/serve-games.jpg" width="640" height="1268" alt="可報名的排球臨打場次，列出費用、網高與程度"><i class="mark" style="left:4%;top:67.2%;width:92%;height:5%"></i></div><figcaption>Android App：額滿的場次可以候補</figcaption></figure><figure><div class="phone"><img src="../../img/serve-signup.jpg" width="640" height="1268" alt="報名頁，列出須知、同意勾選框與總金額"></div><figcaption>Android App：先同意須知、看到總金額再報名</figcaption></figure><figure class=wide><div class="screen"><img src="../../img/serve-calendar.jpg" width="1200" height="600" alt="館主使用的場館月曆"></div><figcaption>網頁平台：場館的月曆</figcaption></figure><figure class=wide><div class="screen"><img src="../../img/serve-templates.jpg" width="1200" height="600" alt="場館的平日時段模板"></div><figcaption>網頁平台：平日時段模板</figcaption></figure></div><p class="wrap note">畫面是團隊共同開發的產品，並非全由我完成。地址與場館設定已遮住。</p></header>
+<section class="wrap part"><h2>產品</h2><div><p>球友找場地、報名臨打，館主與員工則在網頁平台管理場次與預約。</p></div></section>
+<section class="wrap part"><h2>我負責的部分</h2><div><dl class="parts"><div><dt>Android App</dt><dd>預約流程、綠界金流、推播通知與中英雙語</dd></div><div><dt>網頁平台</dt><dd>教練課功能，以及館主與員工的權限控管</dd></div><div><dt>自動檢查</dt><dd>用 Claude Code 為網頁平台建立第一套 CI</dd></div><div><dt>Claude skill</dt><dd>讓 Claude 先找現有的 React 元件，再考慮新寫</dd></div></dl></div></section>
+<section class="wrap part"><h2>一個決定：讓 Claude 先找再寫</h2><div><p>AI 助理很容易把團隊已經有的元件再寫一份。我建立了一個 Claude skill，要求它先搜尋現有的 React 元件，找到相近的就重用或擴充。</p></div></section>
+<section class="wrap part"><h2>如何使用 Claude</h2><div><p>我用 Claude Code 加入教練課功能，並建立第一套 CI。檢查包含後端測試、在空資料庫上執行 migration，以及兩個前端的建置。PR 只會執行有改到的部分。</p></div></section>
+<nav class="next baby" aria-label="下一個作品"><a class="wrap" href="../babycalendar/index.html"><span>下一個作品</span><b>抱寶</b></a></nav>
+</main>
+<footer id="contact"><div class="wrap"><h2>聯絡</h2><p><a href="https://github.com/charlie5041">github.com/charlie5041</a></p></div></footer>
+</body>
+</html>

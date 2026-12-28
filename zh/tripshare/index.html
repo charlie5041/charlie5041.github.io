@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同遊 TripShare｜用 Claude Code 開發</title>
+<meta name="description" content="一起排行程、一起記帳，連一塊錢都算得清楚。">
+<link rel="alternate" hreflang="en" href="https://charlie5041.github.io/tripshare/">
+<link rel="alternate" hreflang="zh-Hant" href="https://charlie5041.github.io/zh/tripshare/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312303f'/%3E%3Cpath d='M7 13V7h6M19 7h6v6M25 19v6h-6M13 25H7v-6' fill='none' stroke='%23e39a00' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<nav class="wrap top" aria-label="主選單"><a class="me" href="../index.html">Charlie</a><a href="../index.html#work">作品</a><a href="../index.html#skills">技能</a><a href="#contact">聯絡</a><a href="../../tripshare/index.html" lang="en">English</a></nav>
+<main>
+<header class="case-top trip"><div class="wrap"><h1>同遊 TripShare</h1><p class="lead">一起排行程、一起記帳，連一塊錢都算得清楚。</p>
+<dl class="facts"><div><dt>角色</dt><dd>個人專案，以 Claude Code 開發</dd></div><div><dt>時間</dt><dd>2026/11 – 至今</dd></div><div><dt>技術</dt><dd>Kotlin Compose Multiplatform, Firebase</dd></div><div><dt>程式碼</dt><dd><a href="https://github.com/charlie5041/sharetrip">在 GitHub 查看</a></dd></div></dl></div><div class="gallery wrap"><figure><div class="phone"><img src="../../img/trip-overview.jpg" width="640" height="1268" alt="旅程總覽與插畫封面"></div><figcaption>航班、住宿與清單放在一起</figcaption></figure><figure><div class="phone"><img src="../../img/trip-expenses.jpg" width="640" height="1268" alt="依日期整理的共同花費"><i class="mark" style="left:3%;top:6.4%;width:94%;height:14.6%"></i></div><figcaption>總花費與每人分攤</figcaption></figure></div></header>
+<section class="wrap part"><h2>要解決的問題</h2><div><p>一群人出遊時，行程、訂位和花費常常散在不同地方，途中還會換幣別。</p></div></section>
+<section class="wrap part"><h2>它做什麼</h2><div><p>朋友用邀請碼加入，從名單選自己的名字。行程、航班、住宿、清單與花費全部共用，最後由 App 建議誰該轉多少錢給誰。</p><p>Android 與網頁共用一套 Kotlin 程式碼，iPhone 使用者把網頁版加到主畫面即可。</p></div></section>
+<section class="wrap part"><h2>一個決定：金額不用小數儲存</h2><div><p>小數加總會產生誤差，所以每一筆金額都以該幣別最小單位的整數儲存，匯率也在記帳當下固定。</p><p>除不盡的時候，剩下的單位會分給被捨去最多的人。</p><figure class="split"><p>100 = 34 + 33 + 33</p><figcaption>三個人分 100 元</figcaption></figure></div></section>
+<section class="wrap part"><h2>如何使用 Claude</h2><div><p>一份書面規格訂出範圍與資料模型，也列出不做的項目。Claude Code 依規格實作，並寫了超過 80 項測試，全部使用假資料。</p></div></section>
+<nav class="next serve" aria-label="下一個作品"><a class="wrap" href="../serve/index.html"><span>下一個作品</span><b>發球 Serve</b></a></nav>
+</main>
+<footer id="contact"><div class="wrap"><h2>聯絡</h2><p><a href="https://github.com/charlie5041">github.com/charlie5041</a></p></div></footer>
+</body>
+</html>

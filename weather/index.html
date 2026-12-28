@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一路晴, a weather app for the road, built with Claude Code</title>
+<meta name="description" content="The weather at each point of your route, at the time you will get there.">
+<link rel="alternate" hreflang="en" href="https://charlie5041.github.io/weather/">
+<link rel="alternate" hreflang="zh-Hant" href="https://charlie5041.github.io/zh/weather/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312303f'/%3E%3Cpath d='M7 13V7h6M19 7h6v6M25 19v6h-6M13 25H7v-6' fill='none' stroke='%23e39a00' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="wrap top" aria-label="Main"><a class="me" href="../index.html">Charlie</a><a href="../index.html#work">Work</a><a href="../index.html#skills">Skills</a><a href="#contact">Contact</a><a href="../zh/weather/index.html" lang="zh-Hant">中文</a></nav>
+<main>
+<header class="case-top weather"><div class="wrap"><h1>一路晴, a weather app for the road</h1><p class="lead">The weather at each point of your route, at the time you will get there.</p>
+<dl class="facts"><div><dt>Role</dt><dd>Personal project, built with Claude Code</dd></div><div><dt>Dates</dt><dd>Oct 2026 – present</dd></div><div><dt>Built with</dt><dd>Kotlin, Jetpack Compose, Firebase, Android Auto</dd></div><div><dt>Code</dt><dd><a href="https://github.com/charlie5041/weather_android">View on GitHub</a></dd></div></dl></div><div class="gallery wrap"><figure><div class="phone"><img src="../img/weather-rain.jpg" width="640" height="1268" alt="Rainy forecast for Fukuoka with ten days ahead"></div><figcaption>The background follows the weather</figcaption></figure><figure><div class="phone"><img src="../img/weather-tainan.jpg" width="640" height="1268" alt="Cloudy forecast for Tainan with ten days ahead"><i class="mark" style="left:3%;top:28%;width:94%;height:20%"></i></div><figcaption>Hour by hour, then ten days</figcaption></figure><figure><div class="phone"><img src="../img/weather-rides.jpg" width="540" height="635" alt="Ride totals and tyre wear"></div><figcaption>Ride totals and tyre wear</figcaption></figure></div></header>
+<section class="wrap part"><h2>The problem</h2><div><p>A city forecast says little to someone on a scooter. What matters is whether it will rain where you will be in forty minutes.</p></div></section>
+<section class="wrap part"><h2>What it does</h2><div><p>The app samples points along a route and checks each one at the time you should pass it. It compares departure times and marks one that is clearly drier. For trips leaving within the hour, it uses the Central Weather Administration’s radar rainfall forecast.</p><p>During a ride it speaks up about rain and speed cameras ahead. Recorded rides stay on the phone, and a shared ride card hides the route around home.</p></div></section>
+<section class="wrap part"><h2>One decision: when to stay quiet</h2><div><p>Warnings about cameras on the other side of the road teach people to ignore warnings. A camera counts only within 60 metres of the route, and only if it faces within 75 degrees of your direction.</p><p>An elevated road can run directly above a street, so the app also compares road names to tell the two levels apart. When the data is unclear, it keeps the warning.</p></div></section>
+<section class="wrap part"><h2>How Claude was used</h2><div><p>I built it with Claude Code. About 250 tests cover the route, camera and rain logic, and screenshot tests render the screens with made-up data. On development branches CI also prints small screenshots into its log, so layout can be checked without downloading files.</p></div></section>
+<nav class="next trip" aria-label="Next project"><a class="wrap" href="../tripshare/index.html"><span>Next project</span><b>同遊 TripShare</b></a></nav>
+</main>
+<footer id="contact"><div class="wrap"><h2>Contact</h2><p><a href="https://github.com/charlie5041">github.com/charlie5041</a></p></div></footer>
+</body>
+</html>
